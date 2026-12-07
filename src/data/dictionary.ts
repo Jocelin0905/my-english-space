@@ -683,6 +683,75 @@ patient|ˈpeɪʃnt|adj.|有耐心的
 place|pleɪs|n.|地方
 review|rɪˈvjuː|v.|复习
 sometime|ˈsʌmtaɪm|adv.|某个时候
+
+# ── 线上课堂高频词（教师模块扩到 240 条时补充）──────────────────
+student|ˈstjuːdnt|n.|学生
+voice|vɔɪs|n.|声音；嗓音
+type|taɪp|v.|打字；n. 类型
+beginner|bɪˈɡɪnə(r)|n.|初学者；新手
+intermediate|ˌɪntəˈmiːdiət|adj.|中级的；中等水平的
+classroom|ˈklɑːsruːm|n.|教室；课堂
+textbook|ˈtekstbʊk|n.|教材；课本
+worksheet|ˈwɜːkʃiːt|n.|练习纸；学习单
+instruction|ɪnˈstrʌkʃn|n.|说明；指示
+exercise|ˈeksəsaɪz|n.|练习；v. 锻炼
+pattern|ˈpætn|n.|句式；模式
+difference|ˈdɪfrəns|n.|区别；差异
+topic|ˈtɒpɪk|n.|话题；主题
+step|step|n.|步骤；脚步
+permission|pəˈmɪʃn|n.|允许；许可
+notice|ˈnəʊtɪs|n.|通知；v. 注意到
+link|lɪŋk|n.|链接；v. 连接
+list|lɪst|n.|清单；列表
+app|æp|n.|应用程序（application 的口语缩写）
+attach|əˈtætʃ|v.|附上；添加（附件）
+select|sɪˈlekt|v.|选择；选中
+prepare|prɪˈpeə(r)|v.|准备
+adjust|əˈdʒʌst|v.|调整；调节
+save|seɪv|v.|保存；留到（save the rest 留到下次）
+spend|spend|v.|度过；花费
+choose|tʃuːz|v.|选择
+travel|ˈtrævl|n.|旅行
+rest|rest|n.|剩下的部分；休息
+luck|lʌk|n.|运气
+exam|ɪɡˈzæm|n.|考试
+volume|ˈvɒljuːm|n.|音量；体积
+headphone|ˈhedfəʊn|n.|耳机
+radical|ˈrædɪkl|n.|（汉字的）偏旁部首
+mouth|maʊθ|n.|嘴；口型
+door|dɔː(r)|n.|门
+city|ˈsɪti|n.|城市
+evening|ˈiːvnɪŋ|n.|晚上
+wednesday|ˈwenzdeɪ|n.|星期三
+thirty|ˈθɜːti|num.|三十
+fourth|fɔːθ|num.|第四
+full|fʊl|adj.|满的；完整的
+low|ləʊ|adj.|低的；声音低的
+main|meɪn|adj.|主要的
+real|rɪəl|adj.|真实的
+daily|ˈdeɪli|adj.|日常的；每天的
+favorite|ˈfeɪvərɪt|adj.|最喜欢的
+beautiful|ˈbjuːtɪfl|adj.|美丽的
+confusing|kənˈfjuːzɪŋ|adj.|令人困惑的
+previous|ˈpriːviəs|adj.|之前的；上一次的
+enough|ɪˈnʌf|adj.|足够的
+exactly|ɪɡˈzæktli|adv.|完全；正是
+anytime|ˈenitaɪm|adv.|任何时候
+instead|ɪnˈsted|adv.|代替；反而
+together|təˈɡeðə(r)|adv.|一起
+along|əˈlɒŋ|adv.|一起；向前（follow along 跟着看）
+down|daʊn|adv.|向下；降低
+yet|jet|adv.|还；已经
+easily|ˈiːzəli|adv.|容易地；轻松地
+gently|ˈdʒentli|adv.|温和地；轻轻地
+sharply|ˈʃɑːpli|adv.|急剧地；陡然
+smoothly|ˈsmuːðli|adv.|顺利地；流畅地
+between|bɪˈtwiːn|prep.|在……之间
+without|wɪˈðaʊt|prep.|没有；不带
+rain|reɪn|v.|下雨；n. 雨
+echo|ˈekəʊ|v.|有回音；n. 回声
+bye|baɪ|int.|再见
+you'd|juːd|contr.|你会；你愿意（you would 的缩写）
 `;
 void CONTENT;
 

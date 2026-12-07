@@ -8,7 +8,7 @@
 静态数据（打包进 JS，只读）        本地数据（IndexedDB，可写）        派生数据（运行时计算）
 ├─ SCENARIOS  36 个场景            ├─ words         个人词汇库          ├─ sentences     系统句子 + 编辑叠加 + 用户句子
 ├─ SYSTEM_SENTENCES 317 条句子     ├─ userSentences 用户添加的句子      ├─ wordByLemma   lemma → WordEntry 索引
-└─ DICTIONARY  643 个词条          ├─ userScenes    自定义分类           ├─ sentenceById
+└─ DICTIONARY  710 个词条          ├─ userScenes    自定义分类           ├─ sentenceById
                                    ├─ edits         对系统句子的修改      └─ sentenceCountByScene
                                    ├─ favoriteSentences
                                    ├─ sentenceStates
