@@ -8,6 +8,8 @@
 
 纯前端、无登录、无后端、无付费 API，数据全部保存在本机浏览器。
 
+**在线使用：https://jocelin0905.github.io/my-english-space/**
+
 ---
 
 ## 快速开始
@@ -188,23 +190,46 @@ npm run e2e     # 终端 B
 
 ## 六、部署
 
-### Vercel（推荐）
+### 在线地址（已上线）
 
-1. 推到 GitHub；
-2. Vercel → New Project → 选仓库；
-3. Framework 选 **Vite**（Build: `npm run build`，Output: `dist`）；
-4. Deploy。
+**https://jocelin0905.github.io/my-english-space/**
 
-需要 SPA 回退（刷新子路由不 404）。仓库里已包含 `vercel.json`：
+由 GitHub Actions 自动构建部署（`.github/workflows/deploy-pages.yml`）：推送到 `main` 即自动发布。
+
+### GitHub Pages（当前方案）
+
+页面部署在 `/<repo>/` 子路径下，因此需要两步适配（已内置，无需再改）：
+
+1. 构建时注入 `VITE_BASE=/my-english-space/`，让 Vite 把资源路径改成子路径；
+2. `main.tsx` 用 `import.meta.env.BASE_URL` 作为 `BrowserRouter` 的 `basename`；
+3. GitHub Pages 没有 rewrite，工作流会把 `index.html` 复制成 `404.html` 兜住深链刷新。
+
+本地复现 Pages 构建（Git Bash 下要禁掉 MSYS 路径转换）：
+
+```bash
+MSYS_NO_PATHCONV=1 VITE_BASE=/my-english-space/ npm run build
+```
+
+### Vercel（可选，与你其他项目一致）
+
+Vercel 部署在根域，**不需要** `VITE_BASE`（默认 `/` 即正确）：
+
+1. https://vercel.com/new → 选 `my-english-space` 仓库；
+2. Framework 选 **Vite**（Build: `npm run build`，Output: `dist`）；
+3. Deploy。
+
+`vercel.json` 已包含 SPA 回退：
 
 ```json
 { "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }] }
 ```
 
+> ⚠️ 两个地址是两个独立的存储源（IndexedDB 按 origin 隔离）。**选定一个作为主用**，否则学习记录不会互通；迁移时用「设置 → 导出/导入 JSON」。
+
 ### 其它静态托管
 
-`npm run build` 后把 `dist/` 丢到任意静态服务器（Netlify / Cloudflare Pages / GitHub Pages），
-同样需要一条「所有路径回退到 index.html」的规则。
+`npm run build` 后把 `dist/` 丢到任意静态服务器（Netlify / Cloudflare Pages），
+根域部署不需要 `VITE_BASE`，同样需要「所有路径回退到 index.html」。子路径部署则要设 `VITE_BASE`。
 
 ---
 
