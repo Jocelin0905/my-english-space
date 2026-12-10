@@ -13,6 +13,18 @@ const S = (
 ): RawSentence => ({ sceneId, en, zh, level, note });
 
 /**
+ * 学生可能会说的话（trial 课里对方常这样回答）。
+ * 这类句子不是让老师说，而是让老师「听得懂」——所以单独标 role。
+ */
+const SAID = (
+  sceneId: string,
+  en: string,
+  zh: string,
+  level: RawSentence['level'] = 'A1',
+  note?: string,
+): RawSentence => ({ sceneId, en, zh, level, note, role: 'student' });
+
+/**
  * Online Chinese Teacher —— 线上中文教师场景（12 个子场景）。
  * 内容面向真实的 Preply / 一对一线上中文课堂，
  * 覆盖课前、开场、教学、提问、突发状况、下课与课后跟进。
@@ -105,6 +117,26 @@ export const teacherSentences: RawSentence[] = [
   S('t-small-talk', "Your city sounds beautiful.", '你所在的城市听起来很美。', 'A2'),
   S('t-small-talk', "Sorry, I have to check something quickly.", '抱歉，我得快速确认一件事。', 'A2'),
   S('t-small-talk', "Let's start, or we'll run out of time.", '我们开始吧，不然时间不够了。', 'A2'),
+
+  // 正式上课前的闲聊：三个最常用的话头 —— 周末、时差、学中文的动机
+  S('t-small-talk', "How was your weekend?", '你周末过得怎么样？'),
+  S('t-small-talk', "What did you do over the weekend?", '周末你都做什么了？', 'A2'),
+  S('t-small-talk', "What time is it there now?", '你那边现在几点？'),
+  S('t-small-talk', "Is it late for you? I don't want to keep you up.", '你那边是不是挺晚了？我不想耽误你休息。', 'A2'),
+  S('t-small-talk', "I'd love to hear your goal. What made you start learning Chinese?", '我想听听你的目标，是什么让你决定开始学中文的？', 'A2'),
+  S('t-small-talk', "What made you decide to learn Chinese?", '是什么让你决定学中文的？', 'A2'),
+  S('t-small-talk', "Have you always wanted to learn Chinese?", '你是一直想学中文吗？', 'A2'),
+  S('t-small-talk', "How is your day going so far?", '你今天过得还好吗？'),
+
+  SAID('t-small-talk', "Work was really tiring today. I just got home.", '今天上班很累，我刚到家。', 'A2'),
+  SAID('t-small-talk', "It's about seven in the evening here.", '我这边大概晚上七点。', 'A2'),
+  SAID('t-small-talk', "It's a bit late. It's almost ten.", '有点晚了，快十点了。', 'A2'),
+  SAID('t-small-talk', "I'm on my lunch break.", '我在午休。', 'A2'),
+  SAID('t-small-talk', "I have a business in China.", '我在中国有生意。', 'A2'),
+  SAID('t-small-talk', "My boyfriend is Chinese.", '我男朋友是中国人。', 'A2'),
+  SAID('t-small-talk', "I love Chinese food. I want to order in Chinese.", '我爱吃中餐，想用中文点菜。', 'A2'),
+  SAID('t-small-talk', "I just think it sounds beautiful.", '就是觉得中文很好听。'),
+  SAID('t-small-talk', "I'm preparing for the HSK exam.", '我在准备 HSK 考试。', 'A2'),
 
   // ── 开始上课 ──────────────────────────────────────────────────────────
   S('t-starting', "Let's get started.", '我们开始吧。'),
@@ -281,4 +313,67 @@ export const teacherSentences: RawSentence[] = [
   S('t-after-class', "Sorry for the short notice, but I have to cancel.", '抱歉通知得晚，但我得取消。', 'A2'),
   S('t-after-class', "Thank you for being so patient today.", '谢谢你今天这么有耐心。', 'A2'),
   S('t-after-class', "If you have time, watch this short video.", '有时间的话看这个短视频。'),
+
+  // ── 试课开场与破冰 ────────────────────────────────────────────────────
+  // 场景说明：Preply 第一节 trial lesson。核心不是教多少内容，而是三件事——
+  // 说清流程、让学生放松、摸清对方的水平和目标，最后自然过渡到订课。
+  // 这一节里 SAID 标注的是「学生会怎么回答」，用来听懂对方，不是让老师说。
+
+  // ① 开场：先讲流程，降低预期压力
+  S('t-trial', "Hi, nice to meet you! Thanks for booking a trial lesson.", '你好，很高兴见到你！谢谢你预约试课。'),
+  S('t-trial', "Today we'll have a short conversation, and then I'll teach you some useful words.", '今天我们先简单聊几句，然后我教你一些实用的词。', 'A2', '试课开场第一句就说清流程，学生才知道要做什么'),
+  S('t-trial', "Don't be afraid of making mistakes. Just speak freely.", '别怕犯错，大胆说就行。'),
+  S('t-trial', "There are no wrong answers today. We're just getting to know each other.", '今天没有错误答案，我们只是互相认识一下。', 'A2'),
+  S('t-trial', "Take your time. I'm not in a hurry.", '慢慢来，我不着急。'),
+  S('t-trial', "I'll speak slowly. Just tell me if I go too fast.", '我会说慢一点。如果太快你就告诉我。', 'A2'),
+  S('t-trial', "If you don't understand, just say so. I'll say it another way.", '如果听不懂就直接说，我换个说法。', 'A2'),
+  S('t-trial', "You can ask me anything at any time.", '你随时都可以问我任何问题。'),
+  S('t-trial', "Let's start with something easy.", '我们从简单的开始。'),
+
+  // ② 摸底：问背景、问目标（这些问句几乎每节试课都要用）
+  S('t-trial', "Before we start, tell me a little about yourself.", '开始之前，先简单介绍一下你自己吧。', 'A2'),
+  S('t-trial', "What do you do?", '你是做什么工作的？'),
+  S('t-trial', "Do you study or work?", '你在读书还是工作？'),
+  S('t-trial', "Why did you decide to learn Chinese?", '你学中文的原因是什么？'),
+  S('t-trial', "Have you learned Chinese before?", '你之前有没有学过中文？', 'A2'),
+  S('t-trial', "What's your goal in learning Chinese?", '你学中文的目标是什么？', 'A2'),
+  S('t-trial', "How much time can you spend on Chinese each week?", '你每周能花多少时间学中文？', 'A2'),
+  S('t-trial', "Do you want to focus on speaking, or on reading and writing?", '你想重点练口语，还是读写？', 'A2'),
+
+  // ③ 学生常见的自我介绍与目标（听得懂就行）
+  SAID('t-trial', "I'm a student.", '我是学生。'),
+  SAID('t-trial', "I work at a hospital. I'm a nurse.", '我在医院工作，我是护士。', 'A2'),
+  SAID('t-trial', "I'm a software engineer.", '我是软件工程师。', 'A2'),
+  SAID('t-trial', "I'm not working right now.", '我现在没有工作。', 'A2'),
+  SAID('t-trial', "I want to learn Chinese because I want to travel to China.", '我想学中文是因为我想去中国旅行。', 'A2'),
+  SAID('t-trial', "I've been learning Chinese for about a year.", '我学中文大概一年了。', 'A2'),
+  SAID('t-trial', "No, this is my first time.", '没有，这是我第一次学。'),
+  SAID('t-trial', "I can understand a little, but I can't speak well.", '我能听懂一点，但说不好。', 'A2'),
+  SAID('t-trial', "My pronunciation isn't very good.", '我的发音不太好。', 'A2'),
+  SAID('t-trial', "I'm a little nervous today.", '我今天有点紧张。', 'A2'),
+
+  // ④ 学生卡住时会说的话（课堂里最高频的几句求助）
+  SAID('t-trial', "Sorry, can you say that again?", '不好意思，你能再说一遍吗？'),
+  SAID('t-trial', "Can you speak more slowly, please?", '你能说得慢一点吗？'),
+  SAID('t-trial', "How do you say this in English?", '这个用英语怎么说？', 'A2', '学生指着中文词，问对应的英文'),
+  SAID('t-trial', "Sorry, what does this word mean?", '这个词是什么意思呀？'),
+  SAID('t-trial', "I don't know how to say it in Chinese.", '我不知道这个用中文怎么说。', 'A2'),
+  SAID('t-trial', "Could you type that in the chat for me?", '你能把那个打在聊天框里吗？', 'A2'),
+
+  // ⑤ 老师的救场与鼓励（对应上面那些卡住的瞬间）
+  S('t-trial', "That's completely normal. Everyone starts like this.", '这太正常了，所有人都是从这样开始的。', 'A2'),
+  S('t-trial', "Don't worry about being perfect. We're practising.", '不用追求完美，我们是在练习。', 'A2'),
+  S('t-trial', "That's okay. Let me say it again, more slowly.", '没关系，我再慢慢说一遍。', 'A2'),
+  S('t-trial', "Good question. Let me explain.", '问得好，我解释一下。', 'A2'),
+  S('t-trial', "Honestly, you're doing better than most beginners.", '说实话，你比大多数初学者做得好。', 'A2'),
+  S('t-trial', "I understood you perfectly. Your meaning was clear.", '我完全听懂了，你的意思很清楚。', 'A2'),
+
+  // ⑥ 收尾：肯定 + 自然过渡到订课
+  S('t-trial', "That's the end of our trial lesson. You did really well today.", '试课就到这里，你今天表现得很好。', 'A2'),
+  S('t-trial', "Would you like to book a regular lesson with me?", '你愿意跟我订正式课吗？', 'A2'),
+  S('t-trial', "I'll send you a short list of words to review.", '我会发给你一张要复习的词表。', 'A2'),
+  S('t-trial', "You can book the same time next week if it works for you.", '如果方便，可以订下周同一时间。', 'A2'),
+  SAID('t-trial', "How many lessons do you think I need?", '你觉得我需要上多少节课？', 'A2'),
+  SAID('t-trial', "How much does a lesson cost?", '一节课多少钱？', 'A2'),
+  SAID('t-trial', "Thank you. I really enjoyed the lesson.", '谢谢，我很喜欢这节课。', 'A2'),
 ];

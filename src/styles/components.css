@@ -336,6 +336,13 @@ select.input,
   border: 1px solid var(--line);
 }
 
+/* 「学生可能说」：虚线边，视觉上像一条批注，不抢单词状态的绿/橙/蓝 */
+.tag--student {
+  background: transparent;
+  color: var(--ink-2);
+  border: 1px dashed var(--line-strong);
+}
+
 .chip {
   display: inline-flex;
   align-items: center;
@@ -617,6 +624,11 @@ select.input,
 
 .sentence:hover {
   box-shadow: var(--shadow);
+}
+
+/* 学生台词：左侧一条细虚线，长列表里一眼能扫出「谁在说话」 */
+.sentence--student {
+  border-left: 2px dashed var(--line-strong);
 }
 
 .sentence--speaking {

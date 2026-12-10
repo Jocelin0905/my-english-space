@@ -63,6 +63,14 @@ const SEEDS: SceneSeed[] = [
     icon: '🕘',
   },
   {
+    id: 't-trial',
+    categoryId: 'teacher',
+    name: 'Trial Lesson',
+    nameZh: '试课开场与破冰',
+    description: '试课流程说明、摸底提问、学生常见回答与鼓励',
+    icon: '🤝',
+  },
+  {
     id: 't-greeting',
     categoryId: 'teacher',
     name: 'Greeting',

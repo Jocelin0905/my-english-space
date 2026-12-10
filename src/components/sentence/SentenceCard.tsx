@@ -31,7 +31,11 @@ export function SentenceCard({ sentence, showScene = true, onEdit, onDelete }: S
   const isMine = sentence.source === 'user';
 
   return (
-    <article className={`sentence ${isSpeaking ? 'sentence--speaking' : ''}`}>
+    <article
+      className={`sentence ${sentence.role === 'student' ? 'sentence--student' : ''} ${
+        isSpeaking ? 'sentence--speaking' : ''
+      }`}
+    >
       <div className="sentence__main">
         <p className="sentence__en">
           <TokenText text={sentence.en} sceneId={sentence.sceneId} context={sentence.en} />
@@ -47,6 +51,7 @@ export function SentenceCard({ sentence, showScene = true, onEdit, onDelete }: S
 
       <div className="sentence__foot">
         <div className="sentence__tags">
+          {sentence.role === 'student' && <span className="tag tag--student">学生可能说</span>}
           {showScene && (
             <Link className="tag tag--scene" to={`/scenes/${sentence.sceneId}`}>
               {sceneName(sentence.sceneId)}

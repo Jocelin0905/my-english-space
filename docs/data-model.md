@@ -6,9 +6,9 @@
 
 ```
 静态数据（打包进 JS，只读）        本地数据（IndexedDB，可写）        派生数据（运行时计算）
-├─ SCENARIOS  36 个场景            ├─ words         个人词汇库          ├─ sentences     系统句子 + 编辑叠加 + 用户句子
-├─ SYSTEM_SENTENCES 317 条句子     ├─ userSentences 用户添加的句子      ├─ wordByLemma   lemma → WordEntry 索引
-└─ DICTIONARY  710 个词条          ├─ userScenes    自定义分类           ├─ sentenceById
+├─ SCENARIOS  37 个场景            ├─ words         个人词汇库          ├─ sentences     系统句子 + 编辑叠加 + 用户句子
+├─ SYSTEM_SENTENCES 497 条句子     ├─ userSentences 用户添加的句子      ├─ wordByLemma   lemma → WordEntry 索引
+└─ DICTIONARY  732 个词条          ├─ userScenes    自定义分类           ├─ sentenceById
                                    ├─ edits         对系统句子的修改      └─ sentenceCountByScene
                                    ├─ favoriteSentences
                                    ├─ sentenceStates
@@ -53,11 +53,16 @@ interface Sentence {
   createdAt: number;
   updatedAt: number;
   edited?: boolean;                  // 内置句子被改过
+  role?: 'teacher' | 'student';         // 说话人；缺省 teacher
 }
 ```
 
 **内置句子 id 用英文原文的 FNV-1a 哈希**，不是数组下标。
 这样以后往内容文件里插入新句子时，用户已有的收藏、学习状态不会错位。
+也因此**全库不允许出现两条英文完全相同的内置句子**（会撞 id），`scripts/check-teacher.ts` 会查这一点。
+
+`role: 'student'` 表示「学生可能会这样说」，用于试课与闲聊场景里听懂对方；
+渲染上只加一个虚线标签，不改变任何交互（照样可点词、可播放、可收藏）。
 
 ## 4. 单词 WordEntry
 

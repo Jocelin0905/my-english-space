@@ -168,6 +168,7 @@ export default function SentenceDetailPage() {
             {sceneName(sentence.sceneId)}
           </Link>
           <span className="tag">{sentence.level}</span>
+          {sentence.role === 'student' && <span className="tag tag--student">学生可能说</span>}
           {sentence.origin && <span className="tag tag--ghost">来源：{sentence.origin}</span>}
           {sentence.tags.map((t) => (
             <span key={t} className="tag tag--ghost">

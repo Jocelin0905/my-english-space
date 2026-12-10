@@ -752,6 +752,29 @@ rain|reɪn|v.|下雨；n. 雨
 echo|ˈekəʊ|v.|有回音；n. 回声
 bye|baɪ|int.|再见
 you'd|juːd|contr.|你会；你愿意（you would 的缩写）
+# ── 试课 / 闲聊补充（2026-12） ──────────────────────────────
+trial|ˈtraɪəl|n.|试课；试验（trial lesson 试课）
+afraid|əˈfreɪd|adj.|害怕的；担心的（be afraid of 害怕）
+always|ˈɔːlweɪz|adv.|总是；一直
+because|bɪˈkɒz|conj.|因为
+boyfriend|ˈbɔɪfrend|n.|男朋友
+business|ˈbɪznəs|n.|生意；商业
+completely|kəmˈpliːtli|adv.|完全地
+cost|kɒst|v.|花费；n. 费用
+engineer|ˌendʒɪˈnɪə(r)|n.|工程师
+hsk|ˌeɪtʃ es ˈkeɪ|n.|汉语水平考试
+hurry|ˈhʌri|v.|着急；n. 匆忙（in a hurry 赶时间）
+lunch|ˈlʌntʃ|n.|午餐（lunch break 午休）
+normal|ˈnɔːml|adj.|正常的
+nurse|nɜːs|n.|护士
+perfect|ˈpɜːfɪkt|adj.|完美的
+perfectly|ˈpɜːfɪktli|adv.|完全地；完美地
+regular|ˈreɡjələ(r)|adj.|正式的；定期的（regular lesson 正式课）
+software|ˈsɒftweə(r)|n.|软件
+ten|ten|num.|十
+tiring|ˈtaɪərɪŋ|adj.|累人的
+useful|ˈjuːsfl|adj.|有用的
+way|weɪ|n.|方式；方法（another way 换个说法）
 `;
 void CONTENT;
 

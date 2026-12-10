@@ -25,6 +25,7 @@ export const SYSTEM_SENTENCES: Sentence[] = RAW.map((raw) => ({
   level: raw.level,
   tags: [],
   note: raw.note,
+  role: raw.role,
   createdAt: 0,
   updatedAt: 0,
 }));

@@ -46,13 +46,23 @@ export interface Category {
   priority: number;
 }
 
+/**
+ * 句子说话人。
+ * teacher：老师要说的话（默认）。
+ * student：学生可能会说的话，用于「听得懂对方」而不是「自己会说」。
+ */
+export type SentenceRole = 'teacher' | 'student';
+
 /** 静态句子数据（data/sentences/*）的紧凑结构 */
 export interface RawSentence {
   sceneId: string;
   en: string;
   zh: string;
   level: Level;
+  /** 使用说明 / 场景提示 */
   note?: string;
+  /** 缺省视为 teacher，兼容旧内容 */
+  role?: SentenceRole;
 }
 
 /** 运行期完整句子对象 */
@@ -65,6 +75,8 @@ export interface Sentence {
   level: Level;
   tags: string[];
   note?: string;
+  /** 说话人；缺省为老师 */
+  role?: SentenceRole;
   /** 用户标记的来源说明，例如 “Netflix 剧集”“课堂听到” */
   origin?: string;
   createdAt: number;
